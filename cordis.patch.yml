@@ -1,0 +1,5 @@
+- insert:
+    - id: gi-perforation-main
+      name: "@xyb-community/gi-perforation-workbench"
+config:
+  root: !!js dshHomePath('gi-perforation')

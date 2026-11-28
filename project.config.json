@@ -1,0 +1,17 @@
+{
+  "packageName": "@xyb-community/gi-perforation-workbench",
+  "title": "小护胃宝 · 消化道穿孔工作台 (GiPerfPal)",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/gi-perforation-workbench",
+  "description": "面向抗血管生成靶向治疗、消化道肿瘤及内镜术后并发消化道穿孔患者的临床事实梳理、双安全红线预警与恢复期营养过渡工作台",
+  "slug": "gi-perforation",
+  "targetUsers": "肿瘤消化科/胃肠外科医生、临床药师及消化道穿孔术后照护者与患者",
+  "scenario": "疑似或确诊消化道穿孔急性期 NPO 禁食禁水、抗血管生成药物永久停用追踪、感染休克指标监控与术后营养过渡",
+  "completion": "完成 7 个以上核心临床指标与 3 条治疗泳道追踪、双合成患者切换、临床试验健康受试者硬性排除及视觉双门禁验收",
+  "coreFlow": [
+    "急性腹痛与立位腹平片/CT膈下游离气体客观要素核查与禁食禁水（NPO）安全红线提示",
+    "感染与灌注指标（WBC/ANC/PCT/CRP/Lactate/Hb/Alb/NRS）一图秀追踪与穿孔修补/抗感染/TPN过渡泳道管理",
+    "抗血管生成靶向药（贝伐珠单抗等）永久停用及择期手术≥28天洗脱窗风险核对"
+  ],
+  "layoutMode": "business-first",
+  "businessWidth": 0.62
+}

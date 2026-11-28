@@ -1,0 +1,12 @@
+{
+  "id": "gi-perforation-main",
+  "name": "@xyb-community/gi-perforation-workbench",
+  "version": "0.1.0",
+  "displayName": "小护胃宝 GiPerfPal · 消化道穿孔工作台",
+  "description": "面向抗血管生成靶向治疗、消化道肿瘤及内镜术后并发消化道穿孔患者的本机优先临床事实整理与双安全红线核对工作台（CX-009）",
+  "main": "./dsh/index.js",
+  "client": "./lib/client.js",
+  "patch": "./cordis.patch.yml",
+  "apiPrefix": "gi-perforation",
+  "homeDir": "gi-perforation"
+}
