@@ -1,6 +1,6 @@
 {
   "name": "@xyb-community/gi-perforation-workbench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "面向抗血管生成靶向治疗、消化道肿瘤及内镜术后并发消化道穿孔患者的临床事实梳理、双安全红线预警与恢复期营养过渡工作台",
   "private": true,
   "type": "module",

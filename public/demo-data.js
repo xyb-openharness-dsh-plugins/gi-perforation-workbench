@@ -287,11 +287,139 @@
     }
   ]
 
+  /* v0.2.0：应急医院分组、四大穿孔干预路径、演示档案的应急医院与统一评分输入（虚构合成，未经临床审核） */
+  var EMERGENCY_HOSPITAL_GROUPS = [
+    { key: 'gi_surg_er', label: '胃肠急诊外科 24h 手术组' },
+    { key: 'interv_drain', label: '介入穿刺引流组' },
+    { key: 'icu_sepsis', label: '外科重症 ICU 与 TPN 组' }
+  ]
+
+  var GIP_INTERVENTION_PATHWAYS = [
+    {
+      key: 'EMERGENCY_SURGERY',
+      title: '急诊剖腹/腹腔镜穿孔修补与造口',
+      subtitle: '弥漫性腹膜炎、血流动力学不稳或保守/内镜失败时的确定性手术路径',
+      badge: '确定性手术路径',
+      linkedGroup: 'gi_surg_er',
+      dims: {
+        indication: '板状腹/弥漫性腹膜炎伴游离气体、休克倾向、内镜或引流失败；由外科团队判定术式（修补/切除/造口）',
+        contraindication: '由外科与麻醉团队评估；抗血管生成药近期使用（洗脱窗内）提示愈合与出血风险，须如实告知',
+        objectiveThreshold: 'Boey 命中项越多围术期风险越高（休克 SBP<90、延迟>24h、合并症）；乳酸 ≥4.0 提示重度低灌注',
+        nutritionNpoRule: '术前绝对 NPO、禁灌肠与泻药；术后持续 NPO + 胃肠减压，TPN 过渡 EN 由团队决定',
+        durationWindow: '确诊后尽快（常以数小时内为目标，以外科决定为准）；术后住院与造口还纳窗口另行评估',
+        monitoringKey: 'SBP/心率、乳酸、WBC/PCT、引流量与性状、腹部体征、吻合口/修补口渗漏征象'
+      },
+      reminders: [
+        '突发剧烈腹痛伴板状腹时立即拨打 120，途中严禁进食进水、严禁灌肠或服泻药',
+        '到院即出示抗血管生成药名称与末次给药日期（急诊接手卡可复制）'
+      ],
+      doctorQuestions: [
+        '本次采用修补还是切除/造口？造口预计何时评估还纳？',
+        '抗血管生成药洗脱窗内手术，对愈合与出血的额外风险如何管理？'
+      ]
+    },
+    {
+      key: 'ENDOSCOPIC_OTSC_STENT',
+      title: '内镜 OTSC 金属夹 / 覆膜支架封堵',
+      subtitle: '小穿孔、内镜术中/术后即时发现或局限性穿孔的微创封堵路径',
+      badge: '微创封堵路径',
+      linkedGroup: 'gi_surg_er',
+      dims: {
+        indication: '内镜操作相关或边缘整齐的小穿孔、腹腔污染局限、血流动力学稳定；须有外科备援',
+        contraindication: '弥漫性腹膜炎、休克、大穿孔或组织严重水肿坏死；封堵失败须立即转外科手术',
+        objectiveThreshold: '生命体征稳定、乳酸/PCT 下降趋势；封堵后复查造影或 CT 对照渗漏',
+        nutritionNpoRule: '封堵后仍绝对 NPO + 胃肠减压，何时试饮水由内镜/外科团队决定，不自行尝试',
+        durationWindow: '越早封堵成功率越高；覆膜支架通常数周后取出，由内镜团队安排',
+        monitoringKey: '腹痛与腹膜刺激征变化、体温、WBC/PCT、复查影像渗漏、支架移位与再狭窄'
+      },
+      reminders: [
+        '封堵后出现腹痛加重、发热或板状腹，视为封堵失败信号，立即联系医院',
+        '送医对象须同时具备内镜封堵与外科备援能力（防送错医院门禁）'
+      ],
+      doctorQuestions: [
+        '我的穿孔大小与位置是否适合 OTSC/支架？失败后的转手术预案是什么？',
+        '支架何时取出？取出前后的饮食与随访如何安排？'
+      ]
+    },
+    {
+      key: 'PERCUTANEOUS_DRAIN_NPO',
+      title: '超声/CT 引导腹腔引流 + 绝对 NPO 保守',
+      subtitle: '局限性脓肿或高手术风险者的引流与保守治疗路径',
+      badge: '引流保守路径',
+      linkedGroup: 'interv_drain',
+      dims: {
+        indication: '局限性腹腔积液/脓肿、包裹性穿孔，或手术风险极高且腹膜炎局限、无弥漫征象',
+        contraindication: '弥漫性腹膜炎、进行性休克、无安全穿刺路径；保守期间恶化须立即转手术',
+        objectiveThreshold: 'qSOFA ≥2 或乳酸持续升高提示保守失败风险；引流液量与性状（脓性/肠液）追踪',
+        nutritionNpoRule: '绝对 NPO + 胃肠减压 + 广谱抗感染（覆盖 G⁻/厌氧菌）+ 早期 TPN；禁灌肠与泻药',
+        durationWindow: '引流管通常留置至引流量低且影像脓腔闭合，具体由介入/外科团队决定',
+        monitoringKey: '引流量与性状、体温、WBC/PCT/CRP、腹部体征、复查超声/CT'
+      },
+      reminders: [
+        '引流管固定与引流量每日记录；出现引流液变浑浊/粪样或突发腹痛加重立即就医',
+        '保守期间不要自行进食进水，包括少量饮水与口服药，除非医生明确许可'
+      ],
+      doctorQuestions: [
+        '引流后几天未改善需要转手术？转手术的客观指标是什么？',
+        '何时可以从 TPN 过渡到肠内营养？'
+      ]
+    },
+    {
+      key: 'ANTI_VEGF_WASHOUT',
+      title: '抗血管生成药永久停用与 ≥28 天洗脱窗',
+      subtitle: '贝伐珠单抗等抗血管生成药相关穿孔的用药红线与洗脱期管理',
+      badge: '红线二 · 永久停用',
+      linkedGroup: 'icu_sepsis',
+      dims: {
+        indication: '抗血管生成药（贝伐珠单抗、阿帕替尼、安罗替尼等）治疗期间或停药后不久发生消化道穿孔',
+        contraindication: '穿孔后原则上永久停用同类药物，严禁自行重启；后续抗肿瘤方案由肿瘤科 MDT 重新制定',
+        objectiveThreshold: '末次给药距今 <28 天：洗脱窗内预警（愈合/出血风险高）；≥28 天：窗已过，但仍永久停用',
+        nutritionNpoRule: '洗脱期愈合依赖营养：TPN→EN 过渡与白蛋白监测，营养方案由营养科/外科决定',
+        durationWindow: '洗脱窗常以 ≥28 天为参考（因药物半衰期不同，以医生判断为准）；停用本身无时限',
+        monitoringKey: '末次给药日期、洗脱天数、白蛋白/Hb、伤口与造口愈合、感染指标'
+      },
+      reminders: [
+        '就诊任何科室均需主动告知「曾因抗血管生成药穿孔，已永久停用」',
+        '洗脱窗内如需手术或有创操作，须让手术团队知晓末次给药日期'
+      ],
+      doctorQuestions: [
+        '我的末次给药日期与洗脱窗如何计算？未来是否可选其他类型抗肿瘤药？',
+        '洗脱期内的营养与愈合监测计划是什么？'
+      ]
+    }
+  ]
+
+  profiles[0].emergencyHospitals = [
+    { id: 'eh-a-1', group: 'gi_surg_er', rank: 1, name: '示范中心医院（胃肠急诊外科）', dept: '胃肠外科急诊 / 24h 手术组', doctor: '周明远 主任', phone: '010-81001401', distanceKm: 3.6, capabilityVerified: true, note: '24h 急诊手术室与腹腔镜修补，抗血管生成药相关穿孔经验' },
+    { id: 'eh-a-2', group: 'gi_surg_er', rank: 2, name: '市第一人民医院东院', dept: '普外科急诊', doctor: '何磊 副主任', phone: '010-81002409', distanceKm: 6.9, capabilityVerified: true, note: '急诊绿色通道；内镜 OTSC 与外科同院备援' },
+    { id: 'eh-a-3', group: 'gi_surg_er', rank: 3, name: '区人民医院急诊科', dept: '急诊科', doctor: '王磊 医生', phone: '010-81003417', distanceKm: 2.0, capabilityVerified: false, note: '距家最近，24h 手术能力待核实' },
+    { id: 'eh-a-4', group: 'interv_drain', rank: 1, name: '示范中心医院介入科', dept: '介入放射科', doctor: '陈莉 主任', phone: '010-81001455', distanceKm: 3.6, capabilityVerified: true, note: '超声/CT 引导腹腔穿刺引流，夜间有值班' },
+    { id: 'eh-a-5', group: 'interv_drain', rank: 2, name: '市第一人民医院东院介入科', dept: '介入科', doctor: '赵凯 副主任', phone: '010-81002455', distanceKm: 6.9, capabilityVerified: false, note: '夜间引流能力待核实' },
+    { id: 'eh-a-6', group: 'icu_sepsis', rank: 1, name: '示范中心医院外科 ICU', dept: '外科重症医学科 / 营养支持', doctor: '孙敏 主任', phone: '010-81001488', distanceKm: 3.6, capabilityVerified: true, note: '脓毒症集束化治疗 + 全肠外营养（TPN）团队' }
+  ]
+  profiles[0].scoreInputs = {
+    date: '2026-11-18', sbp: 86, delayHours: 30, comorbid: '1', rr: 24, consciousness: '0', temp: 38.6,
+    wbc: 15.2, pct: 3.4, lactate: 4.1, npoDone: '1', enemaAvoided: '1', daysSinceAntiVegf: 15
+  }
+
+  profiles[1].emergencyHospitals = [
+    { id: 'eh-b-1', group: 'gi_surg_er', rank: 1, name: '示范大学附属医院急诊外科', dept: '胃肠外科 / 造口门诊', doctor: '林海 主任', phone: '010-81005401', distanceKm: 4.3, capabilityVerified: true, note: '造口并发症与再穿孔 24h 手术' },
+    { id: 'eh-b-2', group: 'gi_surg_er', rank: 2, name: '市肿瘤医院急诊科', dept: '急诊科', doctor: '何静 副主任', phone: '010-81006409', distanceKm: 7.6, capabilityVerified: false, note: '手术备援能力待核实' },
+    { id: 'eh-b-3', group: 'interv_drain', rank: 1, name: '示范大学附属医院介入科', dept: '介入科', doctor: '徐明 主任', phone: '010-81005455', distanceKm: 4.3, capabilityVerified: true, note: 'CT 引导引流' },
+    { id: 'eh-b-4', group: 'icu_sepsis', rank: 1, name: '示范大学附属医院外科 ICU', dept: '外科 ICU', doctor: '蒋红 副主任', phone: '010-81005488', distanceKm: 4.3, capabilityVerified: true, note: 'TPN 与 EN 过渡营养团队' }
+  ]
+  profiles[1].scoreInputs = {
+    date: '2026-11-28', sbp: 124, delayHours: '', comorbid: '0', rr: 16, consciousness: '0', temp: 36.8,
+    wbc: 6.8, pct: 0.12, lactate: 0.9, npoDone: '0', enemaAvoided: '1', daysSinceAntiVegf: 210
+  }
+
   global.DEMO_DATA = {
     TODAY: TODAY,
     METRIC_GROUPS: METRIC_GROUPS,
     METRIC_DEFS: METRIC_DEFS,
     TRIAL_STUDIES: TRIAL_STUDIES,
+    EMERGENCY_HOSPITAL_GROUPS: EMERGENCY_HOSPITAL_GROUPS,
+    GIP_INTERVENTION_PATHWAYS: GIP_INTERVENTION_PATHWAYS,
     profiles: profiles
   }
 })(window)
